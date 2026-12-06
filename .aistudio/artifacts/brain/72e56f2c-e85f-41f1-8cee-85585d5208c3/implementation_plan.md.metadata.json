@@ -1,0 +1,6 @@
+{
+  "summary": "Implementation plan for adding the dedicated PDF conversion & ME-QR.com QR tab, exporting per-week and merged 4-week PDFs (both from live directives and uploaded .docx files), keeping Word output pure without embedded QR, and upgrading the UI to a refined military command aesthetic.",
+  "updatedAt": "2026-12-06T01:38:23.777165228Z",
+  "requestFeedback": true,
+  "userFacing": true
+}
