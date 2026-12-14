@@ -1,6 +1,6 @@
 {
-  "summary": "Implementation plan for adding the dedicated PDF conversion & ME-QR.com QR tab, exporting per-week and merged 4-week PDFs (both from live directives and uploaded .docx files), keeping Word output pure without embedded QR, and upgrading the UI to a refined military command aesthetic.",
-  "updatedAt": "2026-12-06T01:38:23.777165228Z",
+  "summary": "Implementation plan for upgrading the entire web application to a Modern Military Glassmorphism UI/UX system with a light olive-sage atmospheric canvas, deep military frosted-glass header, gold-accented gradient CTAs, and an expanded 1600px 45%/55% Input & A4 Preview layout across all tabs and dialogs.",
+  "updatedAt": "2026-12-07T03:50:54.628498625Z",
   "requestFeedback": true,
   "userFacing": true
 }

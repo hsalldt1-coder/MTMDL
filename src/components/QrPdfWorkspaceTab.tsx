@@ -7,11 +7,11 @@ import {
   FileDown,
   FileText,
   FileUp,
+  Link2,
   Loader2,
   Printer,
   QrCode,
   WifiOff,
-  Link2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { DragEvent } from "react";
@@ -171,66 +171,66 @@ export function QrPdfWorkspaceTab({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-7">
       {/* Context Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3 pb-5 border-b border-[#CDD7CE]">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#16201A] tracking-tight">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#153322]/12">
+        <div className="space-y-1">
+          <h1 className="text-xl sm:text-2xl font-bold text-[#132E1F] tracking-tight text-balance">
             Chuyển đổi Word → PDF &amp; Tạo mã QR (ME-QR.com)
           </h1>
-          <p className="text-xs sm:text-sm text-[#4D5B53] mt-1">
+          <p className="text-xs sm:text-sm text-[#4A5B51]">
             Xuất file PDF biên bản thuần để tải lên ME-QR.com tạo mã QR văn bản, hoặc tải bộ mã QR có sẵn cho 4 tuần. File Word (.docx) giữ nguyên bản chuẩn, không nhúng QR.
           </p>
         </div>
-        <div className="text-xs text-[#4D5B53] tabular-nums">
+        <div className="text-xs text-[#4A5B51] tabular-nums whitespace-nowrap">
           <span>Tháng {guidance.month}/{guidance.year}</span>
           <span aria-hidden="true"> · </span>
-          <strong className="text-[#153322]">
+          <strong className="text-[#132E1F]">
             Tiểu đoàn {profile.battalion || "..."} · Đại đội {profile.company || "..."}
           </strong>
         </div>
       </div>
 
-      {/* Main 2-column grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: PDF Exports & Word->PDF Converter */}
-        <div className="lg:col-span-5 space-y-5">
+      {/* Main 2-column 45% / 55% grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-6 xl:gap-8 items-start">
+        {/* Left Column (45%): PDF Exports & Word->PDF Converter */}
+        <div className="space-y-6">
           {/* Card 1: Direct PDF export from current 4-week guidance */}
           <section
             aria-labelledby="export-pdf-heading"
-            className="p-5 bg-white border border-[#CDD7CE] rounded-md space-y-4"
+            className="military-glass-card rounded-2xl p-6 shadow-xl space-y-5"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#153322]/10">
               <div>
-                <h2 id="export-pdf-heading" className="text-sm font-bold text-[#153322]">
+                <h2 id="export-pdf-heading" className="text-sm sm:text-base font-bold text-[#132E1F]">
                   01. Xuất PDF từ biên bản đang soạn
                 </h2>
-                <p className="text-xs text-[#4D5B53] mt-0.5">
+                <p className="text-xs text-[#4A5B51] mt-0.5">
                   Xuất trực tiếp file PDF phông chữ chuẩn tiếng Việt để tải lên ME-QR.com hoặc in ấn
                 </p>
               </div>
-              <FileText className="w-5 h-5 text-[#B57F0C] shrink-0" />
+              <FileText className="w-5 h-5 text-[#C89216] shrink-0" />
             </div>
 
             <button
               type="button"
               disabled={exportingPdfTarget !== null}
               onClick={() => void handleExportMergedPdf()}
-              className="w-full inline-flex items-center justify-center gap-2 h-11 px-4 text-sm font-semibold text-white bg-[#153322] hover:bg-[#10271A] disabled:opacity-60 rounded transition-colors"
+              className="btn-military-gradient w-full inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-semibold disabled:opacity-60 rounded-xl cursor-pointer"
             >
               {exportingPdfTarget === "merged" ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#F6D776]" />
               ) : (
-                <FileDown className="w-4 h-4 text-[#F2C94C]" />
+                <FileDown className="w-4 h-4 text-[#F6D776]" />
               )}
               <span>Tải PDF gộp cả 4 tuần (.pdf)</span>
             </button>
 
-            <div className="pt-3 border-t border-[#E4EAE4]">
-              <p className="text-xs font-semibold text-[#2F3D35] mb-2">
+            <div className="pt-4 border-t border-[#153322]/10">
+              <p className="text-xs font-semibold text-[#23372B] mb-2.5">
                 Hoặc xuất PDF riêng từng tuần (nếu tạo 4 mã QR tách rời trên ME-QR):
               </p>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 {guidance.weeks.map((week) => {
                   const key = `week-${week.weekNumber}`;
                   const busy = exportingPdfTarget === key;
@@ -240,20 +240,20 @@ export function QrPdfWorkspaceTab({
                       type="button"
                       disabled={exportingPdfTarget !== null}
                       onClick={() => void handleExportSinglePdf(week)}
-                      className="flex items-center justify-between gap-2 px-3 py-2.5 text-left bg-[#FAFBF9] hover:bg-[#EEF2EC] border border-[#CDD7CE] rounded transition-colors disabled:opacity-60"
+                      className="btn-glass-secondary flex items-center justify-between gap-2 px-3.5 py-2.5 text-left rounded-xl disabled:opacity-60 cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#153322] tabular-nums">
+                        <p className="text-xs font-bold text-[#132E1F] tabular-nums">
                           PDF Tuần {week.weekNumber}
                         </p>
-                        <p className="text-[11px] text-[#55635B] truncate tabular-nums">
+                        <p className="text-[11px] text-[#4A5B51] truncate tabular-nums">
                           {formatSlashDate(week.startDateISO)} – {formatSlashDate(week.endDateISO)}
                         </p>
                       </div>
                       {busy ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-[#153322] shrink-0" />
+                        <Loader2 className="w-4 h-4 animate-spin text-[#132E1F] shrink-0" />
                       ) : (
-                        <Download className="w-4 h-4 text-[#153322] shrink-0" />
+                        <Download className="w-4 h-4 text-[#B57F0C] shrink-0" />
                       )}
                     </button>
                   );
@@ -265,18 +265,18 @@ export function QrPdfWorkspaceTab({
           {/* Card 2: Arbitrary .docx -> .pdf converter */}
           <section
             aria-labelledby="docx-to-pdf-heading"
-            className="p-5 bg-white border border-[#CDD7CE] rounded-md space-y-4"
+            className="military-glass-card rounded-2xl p-6 shadow-xl space-y-4"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#153322]/10">
               <div>
-                <h2 id="docx-to-pdf-heading" className="text-sm font-bold text-[#153322]">
+                <h2 id="docx-to-pdf-heading" className="text-sm sm:text-base font-bold text-[#132E1F]">
                   02. Chuyển đổi file Word (.docx) sang PDF
                 </h2>
-                <p className="text-xs text-[#4D5B53] mt-0.5">
+                <p className="text-xs text-[#4A5B51] mt-0.5">
                   Chọn file Word đã chỉnh sửa từ máy tính để đổi nhanh sang PDF trước khi đưa lên ME-QR.com
                 </p>
               </div>
-              <FileUp className="w-5 h-5 text-[#153322] shrink-0" />
+              <FileUp className="w-5 h-5 text-[#132E1F] shrink-0" />
             </div>
 
             <div
@@ -295,10 +295,10 @@ export function QrPdfWorkspaceTab({
                   docxInputRef.current?.click();
                 }
               }}
-              className={`cursor-pointer rounded border border-dashed p-5 text-center transition-colors ${
+              className={`cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-200 ${
                 isDraggingDocx
-                  ? "border-[#153322] bg-[#EAF0EC]"
-                  : "border-[#B8C4BA] bg-[#FAFBF9] hover:border-[#153322] hover:bg-white"
+                  ? "border-[#C89216] bg-[#FAF4E1]/75 shadow-inner"
+                  : "border-[#153322]/22 bg-white/60 hover:border-[#C89216]/80 hover:bg-white/90"
               }`}
             >
               <input
@@ -316,18 +316,20 @@ export function QrPdfWorkspaceTab({
               />
               {isConvertingDocx ? (
                 <div className="py-2 space-y-2">
-                  <Loader2 className="w-6 h-6 mx-auto animate-spin text-[#153322]" />
-                  <p className="text-xs font-semibold text-[#153322]">
+                  <Loader2 className="w-6 h-6 mx-auto animate-spin text-[#132E1F]" />
+                  <p className="text-xs font-semibold text-[#132E1F]">
                     Đang chuyển đổi tệp Word sang PDF...
                   </p>
                 </div>
               ) : (
                 <>
-                  <FileUp className="w-6 h-6 mx-auto text-[#153322] mb-2" />
-                  <p className="text-sm font-semibold text-[#16201A]">
+                  <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#153322]/8 text-[#132E1F] mb-2.5 border border-[#153322]/10">
+                    <FileUp className="w-5 h-5" />
+                  </span>
+                  <p className="text-sm font-semibold text-[#132E1F]">
                     Bấm để chọn hoặc kéo thả file Word (.docx)
                   </p>
-                  <p className="text-xs text-[#55635B] mt-1">
+                  <p className="text-xs text-[#4A5B51] mt-1">
                     Xử lý trực tiếp trên trình duyệt · Tự động tải file PDF về máy
                   </p>
                 </>
@@ -337,7 +339,7 @@ export function QrPdfWorkspaceTab({
             {docxConvertError && (
               <div
                 role="alert"
-                className="flex items-start gap-2 p-3 rounded border border-[#FECACA] bg-[#FEF2F2] text-xs text-[#991B1B]"
+                className="flex items-start gap-2.5 p-3.5 rounded-xl border border-[#FECACA] bg-[#FEF2F2]/90 text-xs text-[#991B1B]"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{docxConvertError}</span>
@@ -345,7 +347,7 @@ export function QrPdfWorkspaceTab({
             )}
 
             {convertedResult && (
-              <div className="p-3 rounded border border-[#BBF7D0] bg-[#F0FDF4] flex items-start gap-2.5 text-xs text-[#14532D]">
+              <div className="p-3.5 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4]/90 flex items-start gap-2.5 text-xs text-[#14532D]">
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#15803D]" />
                 <div className="min-w-0">
                   <p className="font-semibold truncate">
@@ -361,43 +363,41 @@ export function QrPdfWorkspaceTab({
           </section>
         </div>
 
-        {/* Right Column: ME-QR Portal & Instant Built-in QR Generator */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* ME-QR.com Launch Card */}
+        {/* Right Column (55%): ME-QR Portal & Instant Built-in QR Generator */}
+        <div className="space-y-6">
+          {/* ME-QR.com Launch Card with Gold Spotlight Glass */}
           <section
             aria-labelledby="meqr-portal-heading"
-            className="p-5 bg-white border border-[#CDD7CE] rounded-md space-y-4"
+            className="military-spotlight-card rounded-2xl p-6 shadow-xl space-y-5"
           >
-            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#B57F0C]">
-                  Cổng tạo mã QR trực tuyến
-                </p>
-                <h2 id="meqr-portal-heading" className="text-base font-bold text-[#153322]">
-                  Tạo và tải ảnh mã QR từ file PDF trên ME-QR.com
-                </h2>
-                <p className="text-xs text-[#4D5B53]">
-                  Trang me-qr.com áp dụng chính sách bảo mật chặn nhúng khung (iframe), vì vậy hệ thống mở trang chính thức của ME-QR trong tab trình duyệt mới để thao tác tải PDF và nhận ảnh QR đầy đủ tính năng.
-                </p>
-              </div>
+            <div className="space-y-1.5 pb-4 border-b border-[#153322]/10">
+              <p className="text-xs font-semibold text-[#9A6A04]">
+                Cổng tạo mã QR trực tuyến
+              </p>
+              <h2 id="meqr-portal-heading" className="text-base sm:text-lg font-bold text-[#132E1F]">
+                Tạo và tải ảnh mã QR từ file PDF trên ME-QR.com
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4A5B51] leading-relaxed">
+                Trang me-qr.com áp dụng chính sách bảo mật chặn nhúng khung (iframe), vì vậy hệ thống mở trang chính thức của ME-QR trong tab trình duyệt mới để thao tác tải PDF và nhận ảnh QR đầy đủ tính năng.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 bg-[#FAFBF9] border border-[#DCE4DC] rounded">
-                <p className="font-bold text-[#153322] tabular-nums">Bước 1 · Chuẩn bị PDF</p>
-                <p className="text-[#4D5B53] mt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 sm:divide-x sm:divide-[#153322]/10 text-xs">
+              <div className="sm:pr-4">
+                <p className="font-bold text-[#132E1F] tabular-nums">Bước 1 · Chuẩn bị PDF</p>
+                <p className="text-[#4A5B51] mt-1 leading-relaxed">
                   Xuất PDF biên bản hoặc chuyển file Word sang PDF ở cột bên trái.
                 </p>
               </div>
-              <div className="p-3 bg-[#FAFBF9] border border-[#DCE4DC] rounded">
-                <p className="font-bold text-[#153322] tabular-nums">Bước 2 · Tải lên ME-QR</p>
-                <p className="text-[#4D5B53] mt-1">
+              <div className="sm:px-4">
+                <p className="font-bold text-[#132E1F] tabular-nums">Bước 2 · Tải lên ME-QR</p>
+                <p className="text-[#4A5B51] mt-1 leading-relaxed">
                   Bấm nút bên dưới để mở trang tạo QR cho file PDF trên ME-QR.com.
                 </p>
               </div>
-              <div className="p-3 bg-[#FAFBF9] border border-[#DCE4DC] rounded">
-                <p className="font-bold text-[#153322] tabular-nums">Bước 3 · Tải ảnh QR</p>
-                <p className="text-[#4D5B53] mt-1">
+              <div className="sm:pl-4">
+                <p className="font-bold text-[#132E1F] tabular-nums">Bước 3 · Tải ảnh QR</p>
+                <p className="text-[#4A5B51] mt-1 leading-relaxed">
                   Đặt tên tuần, tạo mã và tải ảnh PNG/SVG về in bảng tin đơn vị.
                 </p>
               </div>
@@ -408,7 +408,7 @@ export function QrPdfWorkspaceTab({
                 href="https://me-qr.com/qr-code-generator/pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-semibold text-[#153322] bg-[#E5B842] hover:bg-[#D7AA33] border border-[#B57F0C] rounded transition-colors whitespace-nowrap"
+                className="btn-gold-shimmer inline-flex items-center justify-center gap-2 h-11 px-5 text-sm font-bold rounded-xl whitespace-nowrap"
               >
                 <QrCode className="w-4 h-4" />
                 <span>Mở ME-QR.com (Tạo QR từ PDF)</span>
@@ -419,7 +419,7 @@ export function QrPdfWorkspaceTab({
                 href="https://me-qr.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-11 px-4 text-xs font-semibold text-[#153322] bg-[#FAFBF9] hover:bg-[#EEF2EC] border border-[#CDD7CE] rounded transition-colors whitespace-nowrap"
+                className="btn-glass-secondary inline-flex items-center justify-center gap-1.5 h-11 px-4 text-xs font-semibold rounded-xl whitespace-nowrap"
               >
                 <span>Mở trang chủ me-qr.com</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -430,14 +430,14 @@ export function QrPdfWorkspaceTab({
           {/* Instant Built-in QR Generator (4 Weeks Ready) */}
           <section
             aria-labelledby="instant-qr-heading"
-            className="p-5 bg-white border border-[#CDD7CE] rounded-md space-y-4"
+            className="military-glass-card rounded-2xl p-6 shadow-xl space-y-5"
           >
-            <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E4EAE4]">
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#153322]/10">
               <div>
-                <h2 id="instant-qr-heading" className="text-sm font-bold text-[#153322]">
+                <h2 id="instant-qr-heading" className="text-sm sm:text-base font-bold text-[#132E1F]">
                   03. Bộ mã QR tạo sẵn tức thì cho 4 tuần
                 </h2>
-                <p className="text-xs text-[#4D5B53] mt-0.5">
+                <p className="text-xs text-[#4A5B51] mt-0.5">
                   Tạo ngay mã QR tách rời không cần upload, tải từng ảnh PNG hoặc tờ A4 tổng hợp để in
                 </p>
               </div>
@@ -446,30 +446,30 @@ export function QrPdfWorkspaceTab({
                 type="button"
                 disabled={isGeneratingSheet || cards.length === 0}
                 onClick={() => void handleDownloadA4Sheet()}
-                className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-white bg-[#153322] hover:bg-[#10271A] disabled:opacity-60 rounded transition-colors whitespace-nowrap"
+                className="btn-military-gradient inline-flex items-center gap-2 h-10 px-4 text-xs font-semibold disabled:opacity-60 rounded-xl whitespace-nowrap cursor-pointer"
               >
                 {isGeneratingSheet ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F6D776]" />
                 ) : (
-                  <Printer className="w-3.5 h-3.5 text-[#F2C94C]" />
+                  <Printer className="w-3.5 h-3.5 text-[#F6D776]" />
                 )}
                 <span>Tải tờ A4 tổng hợp mã QR</span>
               </button>
             </div>
 
             {/* Mode Switch */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => onQrModeChange("link")}
-                className={`p-3 rounded border text-left transition-colors ${
+                className={`p-3.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                   qrMode === "link"
-                    ? "bg-[#EAF0EC] border-[#153322] text-[#153322]"
-                    : "bg-[#FAFBF9] border-[#CDD7CE] text-[#4D5B53] hover:bg-white"
+                    ? "bg-[#153322]/8 border-[#153322] text-[#132E1F] shadow-sm"
+                    : "bg-white/65 border-[#153322]/12 text-[#4A5B51] hover:bg-white"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold">
-                  <Link2 className="w-4 h-4 shrink-0" />
+                  <Link2 className="w-4 h-4 shrink-0 text-[#B57F0C]" />
                   <span>Liên kết mở đọc &amp; tải Word (4 mã QR)</span>
                 </div>
                 <p className="text-[11px] mt-1 opacity-85">
@@ -480,14 +480,14 @@ export function QrPdfWorkspaceTab({
               <button
                 type="button"
                 onClick={() => onQrModeChange("text")}
-                className={`p-3 rounded border text-left transition-colors ${
+                className={`p-3.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                   qrMode === "text"
-                    ? "bg-[#EAF0EC] border-[#153322] text-[#153322]"
-                    : "bg-[#FAFBF9] border-[#CDD7CE] text-[#4D5B53] hover:bg-white"
+                    ? "bg-[#153322]/8 border-[#153322] text-[#132E1F] shadow-sm"
+                    : "bg-white/65 border-[#153322]/12 text-[#4A5B51] hover:bg-white"
                 }`}
               >
                 <div className="flex items-center gap-2 text-xs font-bold">
-                  <WifiOff className="w-4 h-4 shrink-0" />
+                  <WifiOff className="w-4 h-4 shrink-0 text-[#B57F0C]" />
                   <span>Văn bản thuần Offline (tự tách phần)</span>
                 </div>
                 <p className="text-[11px] mt-1 opacity-85">
@@ -497,23 +497,23 @@ export function QrPdfWorkspaceTab({
             </div>
 
             {isGeneratingQr ? (
-              <div className="py-10 flex items-center justify-center gap-2 text-xs text-[#4D5B53]">
-                <Loader2 className="w-4 h-4 animate-spin text-[#153322]" />
+              <div className="py-10 flex items-center justify-center gap-2 text-xs text-[#4A5B51]">
+                <Loader2 className="w-4 h-4 animate-spin text-[#132E1F]" />
                 <span>Đang dựng mã QR cho 4 tuần...</span>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {cards.map((card) => (
                   <div
                     key={card.id}
-                    className="p-3.5 bg-[#FAFBF9] border border-[#CDD7CE] rounded flex flex-col justify-between gap-3"
+                    className="p-4 bg-white/75 border border-[#153322]/12 rounded-2xl shadow-sm flex flex-col justify-between gap-3 transition-all duration-200 hover:shadow-md hover:bg-white/95"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#153322] uppercase">
+                        <p className="text-xs font-bold text-[#132E1F] uppercase">
                           {card.label}
                         </p>
-                        <p className="text-[11px] text-[#55635B] tabular-nums">
+                        <p className="text-[11px] text-[#4A5B51] tabular-nums">
                           {formatSlashDate(card.week.startDateISO)} –{" "}
                           {formatSlashDate(card.week.endDateISO)}
                         </p>
@@ -522,7 +522,7 @@ export function QrPdfWorkspaceTab({
                         <button
                           type="button"
                           onClick={() => onPreviewQrReader(card.week)}
-                          className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-semibold text-[#153322] bg-white hover:bg-[#EAF0EC] border border-[#CDD7CE] rounded whitespace-nowrap"
+                          className="btn-glass-secondary inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-lg whitespace-nowrap cursor-pointer"
                         >
                           <Eye className="w-3 h-3" />
                           <span>Xem trang đọc</span>
@@ -530,11 +530,11 @@ export function QrPdfWorkspaceTab({
                       )}
                     </div>
 
-                    <p className="text-xs font-medium text-[#16201A] line-clamp-2">
+                    <p className="text-xs font-medium text-[#15241B] line-clamp-2">
                       {card.week.articleTitle}
                     </p>
 
-                    <div className="flex justify-center p-2.5 bg-white border border-[#DCE4DC] rounded">
+                    <div className="flex justify-center p-3 bg-white border border-[#153322]/10 rounded-xl shadow-xs">
                       <img
                         src={card.dataUrl}
                         alt={`Mã QR ${card.label}`}
@@ -545,9 +545,9 @@ export function QrPdfWorkspaceTab({
                     <button
                       type="button"
                       onClick={() => handleDownloadCard(card)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-semibold text-[#153322] bg-white hover:bg-[#EAF0EC] border border-[#B8C4BA] rounded transition-colors"
+                      className="btn-glass-secondary w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-semibold rounded-xl cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-3.5 h-3.5 text-[#B57F0C]" />
                       <span>Tải ảnh QR (.png)</span>
                     </button>
                   </div>

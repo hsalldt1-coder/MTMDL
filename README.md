@@ -18,4 +18,3 @@ View your app in AI Studio: https://ai.studio/apps/3c4853f9-da98-4841-84b6-577bd
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
-# MTMDL

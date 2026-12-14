@@ -84,21 +84,23 @@ export function QrModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1E13]/60 backdrop-blur-md p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-modal-title"
     >
-      <div className="bg-white border border-[#CFD8D0] rounded-md w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="military-glass-card rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 border-b border-[#D5DDD6]">
-          <div className="flex items-center gap-2.5">
-            <QrCode className="w-5 h-5 text-[#1E4631] shrink-0" />
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-[#102B1B]/95 text-white border-b border-[#E5B842]/45">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/10 border border-[#E5B842]/40 shrink-0">
+              <QrCode className="w-5 h-5 text-[#F6D776]" />
+            </span>
             <div>
-              <h2 id="qr-modal-title" className="text-base font-bold text-[#16201A]">
+              <h2 id="qr-modal-title" className="text-base font-bold text-white">
                 Xuất mã QR tách rời cho 4 tuần — Tháng {guidance.month}/{guidance.year}
               </h2>
-              <p className="text-xs text-[#55635B]">
+              <p className="text-xs text-[#D3DFD5]">
                 File Word (.docx) giữ nguyên hoàn toàn không nhúng QR · Tải ảnh QR từng tuần hoặc tờ A4 tổng hợp để in bảng tin
               </p>
             </div>
@@ -109,7 +111,7 @@ export function QrModal({
               type="button"
               disabled={isGenerating || isExportingSheet || cards.length === 0}
               onClick={() => void handleDownloadA4Sheet()}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold text-white bg-[#1E4631] hover:bg-[#173726] disabled:opacity-50 rounded-md transition-colors whitespace-nowrap"
+              className="btn-gold-shimmer inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold disabled:opacity-50 rounded-xl whitespace-nowrap cursor-pointer"
             >
               {isExportingSheet ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -123,7 +125,7 @@ export function QrModal({
               type="button"
               onClick={onClose}
               aria-label="Đóng cửa sổ xuất mã QR"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-md text-[#55635B] hover:text-[#16201A] hover:bg-[#F3F5F2]"
+              className="w-9 h-9 inline-flex items-center justify-center rounded-xl text-[#D3DFD5] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -131,24 +133,24 @@ export function QrModal({
         </div>
 
         {/* Mode Selector Bar */}
-        <div className="px-5 py-3 bg-[#FAFBF9] border-b border-[#E6EBE7] flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-[#2F3D35]">
-            <span className="font-semibold">Chế độ mã hóa QR:</span>{" "}
-            <span className="text-[#55635B]">
+        <div className="px-6 py-3.5 bg-white/65 border-b border-[#153322]/10 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-[#23372B]">
+            <span className="font-bold">Chế độ mã hóa QR:</span>{" "}
+            <span className="text-[#4A5B51]">
               {qrMode === "link"
                 ? "Phương án 1 — Tạo 4 mã QR chứa liên kết đọc di động & tải Word tuần"
                 : "Phương án 2 — Mã hóa văn bản thuần quét trực tiếp không cần Internet (tự tách Phần 1/2 nếu dài)"}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-[#E9ECE7] rounded-md shrink-0">
+          <div className="flex items-center gap-1 p-1 bg-[#153322]/8 border border-[#153322]/10 rounded-xl shrink-0">
             <button
               type="button"
               onClick={() => onQrModeChange("link")}
-              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer ${
                 qrMode === "link"
-                  ? "bg-white text-[#1E4631] font-semibold"
-                  : "text-[#4D5B53] hover:text-[#16201A]"
+                  ? "bg-white text-[#132E1F] font-bold shadow-xs"
+                  : "text-[#4A5B51] hover:text-[#132E1F]"
               }`}
             >
               Liên kết đọc & tải Word
@@ -156,10 +158,10 @@ export function QrModal({
             <button
               type="button"
               onClick={() => onQrModeChange("text")}
-              className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 whitespace-nowrap cursor-pointer ${
                 qrMode === "text"
-                  ? "bg-white text-[#1E4631] font-semibold"
-                  : "text-[#4D5B53] hover:text-[#16201A]"
+                  ? "bg-white text-[#132E1F] font-bold shadow-xs"
+                  : "text-[#4A5B51] hover:text-[#132E1F]"
               }`}
             >
               Văn bản thuần Offline
@@ -168,9 +170,9 @@ export function QrModal({
         </div>
 
         {/* QR Cards Grid */}
-        <div className="flex-1 overflow-y-auto p-5 bg-[#F6F7F5]">
+        <div className="flex-1 overflow-y-auto p-6">
           {isGenerating ? (
-            <div className="py-16 text-center text-sm text-[#55635B]">
+            <div className="py-16 text-center text-sm text-[#4A5B51]">
               Đang tạo mã QR cho các tuần...
             </div>
           ) : (
@@ -178,24 +180,24 @@ export function QrModal({
               {cards.map((card) => (
                 <div
                   key={card.id}
-                  className="border border-[#D5DDD6] rounded-md bg-white p-4 flex flex-col justify-between gap-3"
+                  className="border border-[#153322]/12 rounded-2xl bg-white/80 p-4 flex flex-col justify-between gap-3 shadow-sm hover:shadow-md transition-all duration-200"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-[#1E4631] tabular-nums">
+                      <span className="text-sm font-bold text-[#132E1F] tabular-nums">
                         {card.label}
                       </span>
-                      <span className="text-[11px] text-[#55635B] tabular-nums whitespace-nowrap">
+                      <span className="text-[11px] text-[#4A5B51] tabular-nums whitespace-nowrap">
                         {formatSlashDate(card.week.startDateISO).slice(0, 5)} –{" "}
                         {formatSlashDate(card.week.endDateISO).slice(0, 5)}
                       </span>
                     </div>
-                    <p className="text-xs font-medium text-[#16201A] line-clamp-2 min-h-[32px]">
+                    <p className="text-xs font-medium text-[#15241B] line-clamp-2 min-h-[32px]">
                       {card.week.articleTitle}
                     </p>
                   </div>
 
-                  <div className="p-2 bg-white border border-[#E6EBE7] rounded flex items-center justify-center">
+                  <div className="p-2.5 bg-white border border-[#153322]/10 rounded-xl flex items-center justify-center shadow-xs">
                     <img
                       src={card.dataUrl}
                       alt={`Mã QR ${card.label}`}
@@ -207,9 +209,9 @@ export function QrModal({
                     <button
                       type="button"
                       onClick={() => downloadQrPng(card)}
-                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-semibold text-white bg-[#1E4631] hover:bg-[#173726] rounded transition-colors whitespace-nowrap"
+                      className="btn-military-gradient w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
                     >
-                      <Download className="w-3.5 h-3.5" />
+                      <Download className="w-3.5 h-3.5 text-[#F6D776]" />
                       <span>Tải ảnh QR (.png)</span>
                     </button>
 
@@ -220,7 +222,7 @@ export function QrModal({
                           onPreviewQrReader(card.week);
                           onClose();
                         }}
-                        className="w-full inline-flex items-center justify-center gap-1.5 h-8 px-3 text-xs font-medium text-[#1E4631] bg-[#FAFBF9] hover:bg-[#EEF2ED] border border-[#CFD8D0] rounded transition-colors whitespace-nowrap"
+                        className="btn-glass-secondary w-full inline-flex items-center justify-center gap-1.5 h-8 px-3 text-xs font-medium rounded-xl whitespace-nowrap cursor-pointer"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>Xem giao diện khi quét</span>

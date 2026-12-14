@@ -1,93 +1,103 @@
-# Nâng Cấp Giao Diện Quân Đội, Chuyển Đổi Word → PDF & Tab Tạo QR (ME-QR.com)
+# Cải Tiến Giao Diện Modern Military Glassmorphism Toàn Ứng Dụng
 
-Mở rộng ứng dụng **Mỗi Tuần Một Điều Luật** với không gian chuyển đổi văn bản Word sang PDF chuẩn A4, tab chuyên biệt kết nối **ME-QR.com** (kèm bộ tạo QR tích hợp sẵn) và nâng cấp giao diện mang phong thái chỉ huy – văn thư chính quy của **Trung đoàn 2, Sư đoàn 3 Sao Vàng**, trong khi giữ nguyên 100% file Word (`.docx`) thuần túy không nhúng mã QR.
+Nâng cấp toàn bộ giao diện và trải nghiệm người dùng của hệ thống **Mỗi Tuần Một Điều Luật** theo phong cách **Modern Military Glassmorphism**, kết hợp nền sáng dịu với thanh điều hướng kính mờ xanh quân đội tối, điểm nhấn vàng ánh kim, các thẻ `rounded-2xl` đổ bóng `shadow-xl` và không gian làm việc 2 cột mở rộng `1600px` tỷ lệ `45% / 55%` thoáng đãng, sắc nét.
 
 ---
 
 ## User Review & Critical Decisions
 
-> [!IMPORTANT] Các lựa chọn đã thống nhất sau bước làm rõ yêu cầu:
-
-- **Văn bản Word (`.docx`) thuần 100%**: Loại bỏ hoàn toàn phần nhúng mã QR trong file Word xuất ra và trong bản xem trước A4, đảm bảo văn bản nộp và lưu trữ đúng tuyệt đối quy chuẩn văn thư quân đội.
-- **Tab Tạo QR & Kết nối ME-QR.com**: Do trang `me-qr.com` áp dụng chính sách bảo mật `X-Frame-Options: SAMEORIGIN` (chặn nhúng iframe từ website ngoài), tab mới cung cấp quy trình 1 chạm **mở ME-QR.com sang tab trình duyệt mới** (trỏ thẳng vào mục tạo QR từ PDF) **kèm bộ tạo mã QR tích hợp sẵn** ngay trong tab (kết hợp cả liên kết đọc di động và văn bản thuần Offline).
-- **Chuyển đổi sang PDF linh hoạt**: Hỗ trợ cả hai nguồn — (1) xuất trực tiếp biên bản đang soạn ra file PDF, và (2) tải lên bất kỳ file Word (`.docx`) nào đã chỉnh sửa để chuyển đổi sang PDF A4 sắc nét.
-- **Định dạng xuất PDF cho 4 tuần**: Cho phép tải **PDF riêng từng tuần (Tuần 1 đến Tuần 4)** hoặc **1 file PDF gộp chung cả 4 tuần** để đưa lên `me-qr.com` tạo mã QR nhanh chóng.
+> [!IMPORTANT] Các lựa chọn thiết kế đã được xác nhận trong bước làm rõ:
+> - **Tông nền tổng thể**: **Nền sáng dịu kết hợp header kính tối** — giữ không gian đọc/soạn thảo thoáng sáng, dịu mắt với bảng màu xanh ô-liu nhạt, trong khi thanh tiêu đề trên cùng dùng kính mờ xanh quân đội đậm (`backdrop-blur-xl`) và viền vàng ánh kim sắc nét.
+> - **Bố cục 2 cột soạn thảo**: **Khung rộng 1600px, tỷ lệ 45% Nhập liệu và 55% Xem trước A4** — tăng không gian thở cho cả biểu mẫu cấu hình đơn vị và trang giấy A4 xem trước.
+> - **Phạm vi đồng bộ**: **Toàn bộ các tab và hộp thoại** — áp dụng thống nhất trên *Soạn biên bản*, *Chuyển PDF & Tạo QR*, *Bảng tin quân sự*, *Lịch sử cục bộ*, trình đọc di động khi quét QR và hộp thoại xuất QR.
 
 ---
 
 ## 1. Overview & Core Concept
 
-- **Bài toán giải quyết**: Để tạo mã QR cho tài liệu trên `me-qr.com`, người dùng cần định dạng PDF nhẹ, rõ nét, không vỡ bố cục bảng quốc hiệu khi đưa lên điện thoại. Thay vì phải cài thêm phần mềm chuyển đổi bên ngoài, ứng dụng tích hợp sẵn bộ kết xuất PDF chuẩn A4 và trình chuyển đổi `.docx` → `.pdf` ngay cạnh luồng mở `me-qr.com`.
-- **Đối tượng sử dụng**: Chính trị viên, Chính trị viên phó và cán bộ văn thư tại các Đại đội, Tiểu đoàn thuộc Trung đoàn 2, Sư đoàn 3.
-- **Giá trị cốt lõi**: Một quy trình khép kín từ nạp ảnh hướng dẫn → xuất file Word chuẩn → xuất/đổi sang PDF dung lượng nhẹ → tạo mã QR qua ME-QR.com hoặc tạo QR Offline tại chỗ.
+- **Mục tiêu trải nghiệm**: Nâng tầm công cụ hành chính – chính trị cấp đại đội/trung đoàn thành một không gian làm việc hiện đại, uy nghiêm nhưng vẫn nhẹ nhàng, dễ quan sát khi xử lý văn bản pháp luật và tin tức quân sự hằng ngày.
+- **Đối tượng sử dụng**: Cán bộ chính trị, chỉ huy đơn vị thuộc Trung đoàn 2, Sư đoàn 3 sử dụng trên máy tính văn phòng màn hình rộng lẫn thiết bị di động khi quét mã QR.
+- **Giá trị cốt lõi**: Bảo toàn nguyên vẹn toàn bộ nghiệp vụ hiện có (xuất Word thuần chuẩn thể thức, chuyển đổi PDF, mở ME-QR.com, tạo mã QR tức thì, đọc bảng tin quân sự RSS thời gian thực, lưu lịch sử cục bộ) trong một diện mạo đồng nhất, độ tương phản cao và phản hồi thao tác mượt mà.
 
 ---
 
 ## 2. User Experience & Visual Design
 
-### Luồng thao tác người dùng
+### Visual Identity & Theme Tokens
+- **Phong cách chủ đạo**: *Modern Military Glassmorphism* — bề mặt kính mờ bán trong suốt kết hợp đường nét kỷ luật quân đội và ánh kim vàng đồng.
+- **Hệ màu 60–30–10**:
+  - **60% Nền không gian làm việc (Canvas)**: Nền sáng xanh xám ô-liu dịu mắt (`#EEF2EC`) điểm các vùng sáng khuếch tán nhẹ (`radial-gradient` xanh ngọc nhạt và ánh vàng ấm cực nhẹ) giúp hiệu ứng `backdrop-blur` trên các card nổi rõ chiều sâu.
+  - **30% Bề mặt cấu trúc (Glass Surfaces)**:
+    - *Thanh tiêu đề (Command Header)*: Xanh quân đội đậm bán trong suốt (`rgba(16, 42, 27, 0.88)`) kết hợp `backdrop-blur-xl`, đường viền đáy vàng ánh kim tinh tế và bóng đổ chiều sâu.
+    - *Các thẻ nội dung (Cards & Panels)*: Trắng ngọc bán trong suốt (`bg-white/78 backdrop-blur-md`), bo góc mềm `rounded-2xl`, viền mảnh bắt sáng (`border-white/70 ring-1 ring-[#153322]/10`) và đổ bóng hiện đại (`shadow-xl shadow-[#122B1D]/8`).
+  - **10% Điểm nhấn (Accents & Gradient CTAs)**:
+    - *Vàng ánh kim (Gold Shimmer)*: Áp dụng cho nút hành động chính trên Header (**Tải file Word 4 tuần**), nút mở **ME-QR.com** và các điểm nhấn tiêu điểm (`from-[#D49B1A] via-[#F2CA52] to-[#C88E12]`) kèm hiệu ứng ánh lướt mượt mà khi rê chuột (`hover:-translate-y-0.5`, `duration-200`).
+    - *Xanh quân đội ánh ngọc (Emerald Command Gradient)*: Áp dụng cho các nút thực thi chính trong tab như **Phân tích và tạo tài liệu**, **Tải PDF gộp cả 4 tuần**, **Làm mới tin** (`from-[#133322] via-[#1C4A31] to-[#112C1D]`).
 
-1. **Tab `Soạn biên bản` (Giữ tinh gọn & nâng cấp thẩm mỹ)**:
-   - Cột trái gồm 2 khối rõ ràng: **01. Thông tin đơn vị & Người ký** và **02. Tài liệu hướng dẫn đầu vào** (nút *"Phân tích và tạo tài liệu"*).
-   - Cột phải hiển thị **Bản xem trước A4 thuần Word** (không có QR bên trong) với thanh chuyển Tuần 1–4, xem cả 4 tuần, nút tải nhanh PDF tuần đang xem hoặc tải Word riêng từng tuần.
-2. **Tab `Chuyển PDF & Tạo QR` (Tab mới cạnh `Soạn biên bản`)**:
-   - **Khu vực 1 — Xuất & Chuyển đổi sang PDF chuẩn bị cho ME-QR**:
-     - *Từ biên bản đang soạn*: Các nút tải ngay **PDF gộp cả 4 tuần** hoặc tải riêng từng file **PDF Tuần 1, Tuần 2, Tuần 3, Tuần 4** (dung lượng nhẹ, chữ vector sắc nét để upload lên ME-QR tức thì).
-     - *Chuyển đổi file Word (`.docx`) bất kỳ sang PDF*: Vùng kéo thả tệp `.docx` từ máy tính, đọc toàn bộ cấu trúc đoạn văn/bảng biểu/căn lề và xuất ra file `.pdf` A4 chuẩn tiếng Việt.
-   - **Khu vực 2 — Kết nối ME-QR.com & Tạo QR tích hợp sẵn**:
-     - *Thẻ hướng dẫn quy trình ME-QR.com*: Tóm tắt 3 bước thao tác + nút **"Mở ME-QR.com (Tab mới)"** để tải PDF vừa xuất lên tạo QR và tải ảnh về.
-     - *Bộ tạo QR tích hợp sẵn (Hoạt động ngay tại chỗ)*: Chuyển đổi linh hoạt giữa chế độ **Liên kết mở đọc & tải Word** (4 mã cho Tuần 1–4) và **Văn bản thuần Offline** (tự động tách Phần 1/2, 2/2 với điều luật dài), cho phép tải từng ảnh PNG hoặc **tờ A4 tổng hợp mã QR** in dán bảng tin.
-3. **Tab `Lịch sử cục bộ`**: Quản lý các bộ biên bản đã lưu trên trình duyệt.
+### Typography & Content Discipline
+- **Hệ chữ giữ nguyên độ chuẩn mực**: `Plus Jakarta Sans` cho tiêu đề rõ nét, `Public Sans` cho văn bản giao diện, `JetBrains Mono` / `tabular-nums` cho ngày tháng – số tuần – số liệu, và `Times New Roman / Noto Serif` cho mặt giấy A4.
+- **Kỷ luật trình bày**: Không bọc nhãn thông tin tĩnh trong thẻ pill, dùng dấu phân cách `·` thanh thoát; không thêm chấm trạng thái trang trí hay viền trái dày; phân tách các phần bên trong cùng một thẻ bằng khoảng thở và đường kẻ mảnh thay vì lồng nhiều hộp viền chồng nhau.
 
-### Bản sắc thị giác chuẩn quân đội chính quy
+### Layout & Two-Column Workspace Ergonomics
+- **Khung chứa mở rộng `max-w-[1600px]`**: Tăng chiều rộng tối đa trên màn hình desktop để khai thác trọn vẹn màn hình làm việc lớn.
+- **Bố cục 2 cột `45% / 55%` trên tab Soạn biên bản**:
+  - *Cột trái (45%)*: Thẻ kính mờ *01. Thông tin đơn vị & Người ký* và *02. Tài liệu hướng dẫn đầu vào* với các ô nhập `rounded-xl`, tiêu điểm viền vàng/xanh rõ ràng và khu vực kéo thả trực quan.
+  - *Cột phải (55%)*: Bàn xem trước A4 kính mờ rộng rãi (`lg:sticky lg:top-24`), thanh chuyển 4 tuần + nút tải nhanh PDF/Word tuần với hiệu ứng chuyển trạng thái mượt mà, ôm lấy tờ giấy A4 trắng sắc nét có bóng đổ nổi bật trên mặt kính xám xanh.
+- **Đồng bộ các tab & hộp thoại khác**:
+  - *Chuyển PDF & Tạo QR*: Bố cục 2 cột thoáng hơn (`45% / 55%`), các bước hướng dẫn ME-QR dùng cấu trúc phân tách tinh gọn, lưới 4 thẻ QR rõ nét với nút tải gradient/hover đồng bộ.
+  - *Bảng tin quân sự*: Hai thẻ *Điểm tin tiêu điểm* kính mờ có điểm nhấn viền ánh kim tinh tế phía trên, bên dưới là 2 cột *Tin quân sự Trong nước* và *Tin quân sự Quốc tế* gọn gàng, sạch sẽ.
+  - *Lịch sử cục bộ, Hộp thoại QR & Trang đọc QR di động*: Thống nhất lớp kính mờ `rounded-2xl`, `shadow-xl`, nút tải gradient và chân trang `Design By N.V.DO · No Copyright 2026` trang nhã.
 
-- **Định hướng thẩm mỹ**: Phong cách Sở chỉ huy – Văn phòng Chính trị **Trung đoàn 2, Sư đoàn 3 Sao Vàng**: nghiêm trang, vững chãi, kỷ luật, loại bỏ hoàn toàn các chi tiết trang trí thừa.
-- **Bảng màu 60-30-10 nâng cấp**:
-  - *60% Nền trung tính*: Trắng ngà văn thư (`#F4F6F2`) và trắng tinh khiết (`#FFFFFF`) cho tờ văn bản A4 và vùng nhập liệu.
-  - *30% Cấu trúc & Khung chỉ huy*: Thanh đầu trang xanh quân phục đậm (`#153322`) với đường viền vàng sao mảnh (`#C89216`), bề mặt phụ xanh xám nhạt (`#E8EDE8`), đường kẻ mảnh `1px` (`#CDD7CE`).
-  - *10% Điểm nhấn hành động*: Xanh lá quân đội (`#1E4D33`) cho nút hành động chính, vàng đồng (`#B57F0C`) cho biểu trưng Sao Vàng và chỉ mục bước.
-- **Phông chữ & Thanh điều hướng**:
-  - Giữ cặp phông Việt hóa sắc nét `Plus Jakarta Sans` (tiêu đề), `Public Sans` (nội dung) và `JetBrains Mono` (`tabular-nums` cho số liệu, ngày tháng).
-  - Thanh đầu trang 1 hàng 3 vùng cân đối: Biểu trưng Sao Vàng & Tên ứng dụng — 3 tab điều hướng (`Soạn biên bản`, `Chuyển PDF & Tạo QR`, `Lịch sử cục bộ`) — Nút chính (`Tải file Word 4 tuần`).
-  - Chân trang giữ nguyên dòng ghi nhận: **Design By N.V.DO — No Copyright 2026**.
+### Motion & Micro-interactions
+- Toàn bộ nút bấm chính sở hữu hiệu ứng chuyển sắc mượt và dải sáng lướt chéo tinh tế khi hover (`transition-all duration-200`, chỉ dùng `transform` và `opacity` để không gây giật bố cục).
+- Hỗ trợ đầy đủ `prefers-reduced-motion` cho người dùng ưu tiên giảm chuyển động.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-- **Mở `me-qr.com` ở tab mới kết hợp bộ tạo QR tích hợp sẵn thay vì ép khung iframe bị chặn**:
-  - *Lý do*: Máy chủ `me-qr.com` trả về header `X-Frame-Options: SAMEORIGIN`, khiến mọi trình duyệt chặn hiển thị bên trong iframe trên tên miền khác. Mở qua liên kết tab mới an toàn (`rel="noopener noreferrer"`) giúp người dùng thao tác trực tiếp đầy đủ tính năng upload PDF của ME-QR, đồng thời bộ tạo QR tích hợp sẵn bên dưới bảo đảm luôn có ảnh QR dùng ngay kể cả khi mất mạng.
-- **Kết xuất PDF vector trực tiếp phía trình duyệt (hỗ trợ đầy đủ dấu tiếng Việt)**:
-  - *Lý do*: Thay vì chụp ảnh màn hình DOM dễ nặng hàng chục MB (vượt giới hạn dung lượng upload miễn phí của ME-QR) và bị mờ khi phóng to, ứng dụng dựng PDF vector chuẩn A4 bằng thư viện tạo PDF nhúng phông chữ hỗ trợ tiếng Việt đầy đủ. File PDF xuất ra nhẹ (chỉ vài chục KB), chữ nét căng khi phóng to trên điện thoại và tải lên ME-QR trong chưa đầy 1 giây.
+- **Kính mờ trên nền sáng dịu thay vì nền tối toàn phần**:
+  - *Lựa chọn*: Giữ nền tổng thể sáng ô-liu dịu kết hợp Header kính tối và các thẻ trắng kính mờ.
+  - *Lý do*: Văn bản biên bản A4, bảng tin quân sự và các trường nhập liệu dài đạt độ tương phản đọc cao nhất vào ban ngày/văn phòng, đồng thời phần Header tối và các nút Gradient vàng–xanh vẫn thể hiện trọn vẹn khí chất quân đội hiện đại.
+  - *Phương án khác đã cân nhắc*: Giao diện tối toàn phần dễ gây chói khi chuyển mắt liên tục sang tờ giấy A4 trắng sáng ở cột phải.
+
+- **Ưu tiên khoảng thở bên trong thẻ kính thay vì lồng card chồng card**:
+  - *Lựa chọn*: Mỗi khối chức năng là một thẻ kính mờ `rounded-2xl` `shadow-xl` duy nhất; các nhóm thông tin nhỏ bên trong tách nhau bằng đường kẻ mảnh và khoảng đệm rộng.
+  - *Lý do*: Giúp giao diện kính mờ trong trẻo, sang trọng và tránh cảm giác rối mắt do quá nhiều lớp viền chồng chéo.
+
+- **Bảo toàn 100% tính thuần khiết của bản xem trước & file xuất**:
+  - *Lựa chọn*: Tờ giấy A4 xem trước giữ nguyên nền trắng `#FFFFFF`, phông `Times New Roman`, chữ đen chuẩn thể thức văn bản hành chính quân sự; không áp dụng hiệu ứng kính mờ lên nội dung văn bản in.
+  - *Lý do*: Đảm bảo người dùng đối chiếu chính xác tuyệt đối với file `.docx` và `.pdf` xuất ra.
 
 ---
 
-## 4. Technical Architecture & Data Strategy
+## 4. Technical Architecture & Data Strategy *(Technical Reference)*
 
-### Sơ đồ kiến trúc xử lý Word → PDF & QR
-
-```text
-┌──────────────────────────────────────────────────────────────────────────┐
-│                     TRÌNH DUYỆT (React + TypeScript)                     │
-│                                                                          │
-│  [1. Dữ liệu soạn thảo 4 Tuần] ──┬──▶ Xuất Word (.docx) thuần (0% QR)   │
-│                                  │                                       │
-│                                  ├──▶ Bộ kết xuất PDF vector A4          │
-│                                  │      ├─ Từng tuần (Tuần 1..4 .pdf)   │
-│                                  │      └─ Gộp 4 tuần (4 trang .pdf)     │
-│                                  │                                       │
-│  [2. Tải lên file .docx bất kỳ] ─┴──▶ Phân tích cấu trúc XML trong .docx │
-│                                       (bảng quốc hiệu, đoạn, in đậm/nghiêng)
-│                                       └──▶ Chuyển sang file .pdf chuẩn A4│
-│                                                                          │
-│  [3. Tab Chuyển PDF & Tạo QR]                                            │
-│       ├─ Cổng mở ME-QR.com (Tab mới) để upload PDF vừa xuất              │
-│       └─ Bộ tạo QR sẵn tại chỗ (Phương án 1 Link & Phương án 2 Offline)  │
-└──────────────────────────────────────────────────────────────────────────┘
+```
+┌───────────────────────────────────────────────────────────────────────────┐
+│ Global Visual Layer (Atmospheric Olive-Sage Canvas + Glass & Shimmer CSS) │
+└─────────────────────────────────────┬─────────────────────────────────────┘
+                                      ▼
+┌───────────────────────────────────────────────────────────────────────────┐
+│ Command Glass Header (Sticky Dark Military Blur + Gold Accent + 3 Zones)  │
+│  [Emblem + Title] ─── [4 Single-Line Tabs] ─── [Gold Shimmer Word CTA]    │
+└─────────────────────────────────────┬─────────────────────────────────────┘
+                                      ▼
+         ┌────────────────────────────┼────────────────────────────┐
+         ▼                            ▼                            ▼
+┌─────────────────────┐    ┌─────────────────────┐    ┌─────────────────────┐
+│ Workspace (1600px)  │    │ PDF & QR Tab (1600) │    │ News & History Tabs │
+│  45% Input Column   │    │  45% PDF / .docx    │    │  Spotlight + Lists  │
+│  55% A4 Glass Desk  │    │  55% ME-QR + 4 QRs  │    │  Glass Ledger Rows  │
+└─────────────────────┘    └─────────────────────┘    └─────────────────────┘
+         │                            │
+         └──────────────┬─────────────┘
+                        ▼
+      ┌──────────────────────────────────┐
+      │ Modals & Mobile QR Reader View   │
+      │  Glass Backdrop + Pure A4 Sheet  │
+      └──────────────────────────────────┘
 ```
 
-### Xử lý chuyển đổi `.docx` sang `.pdf`
-
-- **Đối với biên bản đang soạn**: Dùng chung dữ liệu chuẩn hóa (`UnitProfile` + `GuidanceDocument`) để dựng PDF vector A4 với đúng bố cục 2 cột Quốc hiệu/Đơn vị, ngày tháng nghiêng bên phải, tiêu đề, các dòng *Căn cứ*, *Thời gian*, *Nội dung* và khối chữ ký người tổng hợp — đảm bảo đồng nhất tuyệt đối với file `.docx`.
-- **Đối với file `.docx` tải lên từ máy tính**: Đọc cấu trúc OpenXML bên trong file `.docx` (bằng thư viện giải nén ZIP + phân tích các phần tử bảng `w:tbl`, đoạn văn `w:p`, định dạng `bold`/`italic`/`underline`, căn lề `center`/`right`/`both`/`left`, thụt đầu dòng và ngắt trang) để tái tạo thành file `.pdf` A4 giữ nguyên cấu trúc bảng biểu và văn bản tiếng Việt.
-- **Lưu trữ & Bảo mật**: Mọi thao tác chuyển đổi Word sang PDF và tạo QR diễn ra 100% cục bộ trên trình duyệt của người dùng, không gửi tài liệu nội bộ ra máy chủ ngoài khi chuyển đổi định dạng.
+- **Kiến trúc CSS tập trung**: Định nghĩa các lớp tiện ích tái sử dụng tại lớp stylesheet toàn cục (`military-glass-header`, `military-glass-card`, `btn-gold-shimmer`, `btn-military-gradient`) để đảm bảo tính nhất quán trên tất cả các màn hình, nút bấm, độ bo góc và hiệu ứng ánh kim khi hover.
+- **Ánh xạ tương tác**: Toàn bộ state hiện có (cấu hình đơn vị, tải tệp, phân tích tài liệu, chọn tuần A4, xuất Word/PDF, chuyển đổi `.docx → .pdf`, mở ME-QR.com, tạo mã QR tức thì, lọc/làm mới bảng tin quân sự, mở/xóa lịch sử cục bộ) giữ nguyên luồng dữ liệu và handler hoạt động đầy đủ; nâng cấp toàn bộ lớp vỏ giao diện và phản hồi thị giác đồng nhất.

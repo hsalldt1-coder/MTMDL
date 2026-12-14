@@ -18,12 +18,12 @@ export function HistoryView({
 }: HistoryViewProps) {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#D5DDD6] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#153322]/12 pb-5">
         <div>
-          <h1 className="text-2xl font-bold text-[#16201A] tracking-tight">
+          <h1 className="text-2xl font-bold text-[#132E1F] tracking-tight">
             Lịch sử biên bản lưu cục bộ
           </h1>
-          <p className="text-sm text-[#4D5B53] mt-1">
+          <p className="text-sm text-[#4A5B51] mt-1">
             Toàn bộ lịch sử và hồ sơ đơn vị được lưu trực tiếp trên trình duyệt của máy tính này, không gửi lên kho lưu trữ công cộng.
           </p>
         </div>
@@ -32,7 +32,7 @@ export function HistoryView({
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex items-center gap-1.5 h-10 px-4 text-xs font-semibold text-[#991B1B] bg-[#FEF2F2] hover:bg-[#FEE2E2] border border-[#FECACA] rounded-md transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 h-10 px-4 text-xs font-semibold text-[#991B1B] bg-[#FEF2F2]/90 hover:bg-[#FEE2E2] border border-[#FECACA] rounded-xl transition-all duration-150 whitespace-nowrap cursor-pointer shadow-xs"
           >
             <Trash2 className="w-3.5 h-3.5" />
             <span>Xóa toàn bộ dữ liệu cục bộ</span>
@@ -41,16 +41,16 @@ export function HistoryView({
       </div>
 
       {entries.length === 0 ? (
-        <div className="p-10 text-center bg-white border border-[#D5DDD6] rounded-md space-y-2">
-          <p className="text-sm font-semibold text-[#16201A]">
+        <div className="military-glass-card rounded-2xl p-10 text-center shadow-xl space-y-2">
+          <p className="text-sm font-semibold text-[#132E1F]">
             Chưa có bộ biên bản nào được lưu trong trình duyệt
           </p>
-          <p className="text-xs text-[#55635B]">
+          <p className="text-xs text-[#4A5B51]">
             Khi bạn bấm tải file Word (4 tuần), hệ thống sẽ tự động lưu lại một bản sao cục bộ tại đây để mở lại khi cần.
           </p>
         </div>
       ) : (
-        <div className="bg-white border border-[#D5DDD6] rounded-md divide-y divide-[#E6EBE7]">
+        <div className="military-glass-card rounded-2xl shadow-xl divide-y divide-[#153322]/10 overflow-hidden">
           {entries.map((entry) => {
             const savedDate = new Date(entry.savedAt);
             const timeLabel = Number.isNaN(savedDate.getTime())
@@ -60,11 +60,13 @@ export function HistoryView({
             return (
               <div
                 key={entry.id}
-                className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FAFBF9]"
+                className="p-5 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/60 transition-colors"
               >
                 <div className="space-y-1 min-w-0">
-                  <h2 className="text-sm font-semibold text-[#16201A] truncate">{entry.title}</h2>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#55635B]">
+                  <h2 className="text-sm sm:text-base font-bold text-[#132E1F] truncate">
+                    {entry.title}
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4A5B51]">
                     <span>{entry.unitSummary}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">
@@ -79,24 +81,24 @@ export function HistoryView({
                   <button
                     type="button"
                     onClick={() => onLoadEntry(entry)}
-                    className="inline-flex items-center gap-1.5 h-9 px-3 text-xs font-semibold text-[#153322] bg-[#EAF0EC] hover:bg-[#DCE6DF] border border-[#C1D1C5] rounded-md transition-colors whitespace-nowrap"
+                    className="btn-military-gradient inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
                   >
-                    <FolderOpen className="w-3.5 h-3.5" />
+                    <FolderOpen className="w-3.5 h-3.5 text-[#F6D776]" />
                     <span>Mở lại</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => void onExportEntry(entry)}
-                    className="inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium text-[#2F3D35] bg-white hover:bg-[#F3F5F2] border border-[#CFD8D0] rounded-md transition-colors whitespace-nowrap"
+                    className="btn-glass-secondary inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5" />
+                    <Download className="w-3.5 h-3.5 text-[#B57F0C]" />
                     <span>Tải Word</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onDeleteEntry(entry.id)}
                     aria-label={`Xóa bản ghi ${entry.title}`}
-                    className="inline-flex items-center justify-center w-9 h-9 text-[#55635B] hover:text-[#991B1B] hover:bg-[#FEF2F2] rounded-md transition-colors"
+                    className="inline-flex items-center justify-center w-9 h-9 text-[#4A5B51] hover:text-[#991B1B] hover:bg-[#FEF2F2] rounded-xl transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>

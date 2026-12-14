@@ -36,19 +36,19 @@ export function UnitConfigPanel({
 
   return (
     <section aria-labelledby="unit-config-heading" className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#153322]/10">
         <div>
-          <h2 id="unit-config-heading" className="text-sm font-semibold text-[#16201A]">
+          <h2 id="unit-config-heading" className="text-sm sm:text-base font-bold text-[#132E1F]">
             01. Thông tin đơn vị & Người ký
           </h2>
-          <p className="text-xs text-[#55635B]">
+          <p className="text-xs text-[#4A5B51] mt-0.5">
             Nhập trực tiếp hoặc chọn nhanh từ danh sách có sẵn
           </p>
         </div>
         <button
           type="button"
           onClick={() => onChange(DEFAULT_UNIT_PROFILE)}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#55635B] hover:text-[#16201A] py-1.5 px-2 rounded hover:bg-[#E8ECE7] transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4A5B51] hover:text-[#132E1F] py-1.5 px-2.5 rounded-xl hover:bg-[#153322]/6 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           title="Khôi phục thông số mẫu ban đầu"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -56,9 +56,9 @@ export function UnitConfigPanel({
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3.5">
         <div>
-          <label htmlFor="battalion-input" className="block text-xs font-medium text-[#2F3D35] mb-1">
+          <label htmlFor="battalion-input" className="block text-xs font-semibold text-[#23372B] mb-1.5">
             Tiểu đoàn (số)
           </label>
           <div className="flex gap-1.5">
@@ -69,7 +69,7 @@ export function UnitConfigPanel({
               value={profile.battalion}
               onChange={(e) => updateField("battalion", e.target.value)}
               placeholder="2"
-              className="w-full min-w-0 h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] tabular-nums focus:outline-none focus:border-[#153322] focus:ring-1 focus:ring-[#153322]"
+              className="military-input w-full min-w-0 h-10 px-3 text-sm tabular-nums"
             />
             <select
               aria-label="Chọn nhanh Tiểu đoàn"
@@ -77,7 +77,7 @@ export function UnitConfigPanel({
               onChange={(e) => {
                 if (e.target.value) updateField("battalion", e.target.value);
               }}
-              className="w-20 h-10 px-1.5 text-xs bg-[#F3F5F2] border border-[#CFD8D0] rounded-md text-[#2F3D35] focus:outline-none focus:border-[#153322]"
+              className="military-select-chip w-20 h-10 px-1.5 text-xs font-medium cursor-pointer"
             >
               <option value="">Chọn</option>
               {BATTALION_OPTIONS.map((num) => (
@@ -90,7 +90,7 @@ export function UnitConfigPanel({
         </div>
 
         <div>
-          <label htmlFor="company-input" className="block text-xs font-medium text-[#2F3D35] mb-1">
+          <label htmlFor="company-input" className="block text-xs font-semibold text-[#23372B] mb-1.5">
             Đại đội (số)
           </label>
           <div className="flex gap-1.5">
@@ -101,7 +101,7 @@ export function UnitConfigPanel({
               value={profile.company}
               onChange={(e) => updateField("company", e.target.value)}
               placeholder="8"
-              className="w-full min-w-0 h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] tabular-nums focus:outline-none focus:border-[#153322] focus:ring-1 focus:ring-[#153322]"
+              className="military-input w-full min-w-0 h-10 px-3 text-sm tabular-nums"
             />
             <select
               aria-label="Chọn nhanh Đại đội"
@@ -109,7 +109,7 @@ export function UnitConfigPanel({
               onChange={(e) => {
                 if (e.target.value) updateField("company", e.target.value);
               }}
-              className="w-20 h-10 px-1.5 text-xs bg-[#F3F5F2] border border-[#CFD8D0] rounded-md text-[#2F3D35] focus:outline-none focus:border-[#153322]"
+              className="military-select-chip w-20 h-10 px-1.5 text-xs font-medium cursor-pointer"
             >
               <option value="">Chọn</option>
               {COMPANY_OPTIONS.map((num) => (
@@ -123,7 +123,7 @@ export function UnitConfigPanel({
       </div>
 
       <div>
-        <label htmlFor="province-input" className="block text-xs font-medium text-[#2F3D35] mb-1">
+        <label htmlFor="province-input" className="block text-xs font-semibold text-[#23372B] mb-1.5">
           Tỉnh / Địa danh tiêu đề
         </label>
         <div className="flex gap-1.5">
@@ -133,7 +133,7 @@ export function UnitConfigPanel({
             value={profile.province}
             onChange={(e) => updateField("province", e.target.value)}
             placeholder="Bắc Ninh"
-            className="w-full min-w-0 h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] focus:outline-none focus:border-[#153322] focus:ring-1 focus:ring-[#153322]"
+            className="military-input w-full min-w-0 h-10 px-3 text-sm"
           />
           <select
             aria-label="Chọn nhanh tỉnh"
@@ -141,7 +141,7 @@ export function UnitConfigPanel({
             onChange={(e) => {
               if (e.target.value) updateField("province", e.target.value);
             }}
-            className="w-28 h-10 px-2 text-xs bg-[#F3F5F2] border border-[#CFD8D0] rounded-md text-[#2F3D35] focus:outline-none focus:border-[#153322]"
+            className="military-select-chip w-28 h-10 px-2 text-xs font-medium cursor-pointer"
           >
             <option value="">Chọn tỉnh</option>
             {PROVINCE_PRESETS.map((p) => (
@@ -153,16 +153,16 @@ export function UnitConfigPanel({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
-          <label htmlFor="role-select" className="block text-xs font-medium text-[#2F3D35] mb-1">
+          <label htmlFor="role-select" className="block text-xs font-semibold text-[#23372B] mb-1.5">
             Người tổng hợp
           </label>
           <select
             id="role-select"
             value={profile.compilerRole}
             onChange={(e) => updateField("compilerRole", e.target.value as CompilerRole)}
-            className="w-full h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] focus:outline-none focus:border-[#153322] focus:ring-1 focus:ring-[#153322]"
+            className="military-input w-full h-10 px-3 text-sm cursor-pointer"
           >
             <option value="CHÍNH TRỊ VIÊN">CHÍNH TRỊ VIÊN</option>
             <option value="CHÍNH TRỊ VIÊN PHÓ">CHÍNH TRỊ VIÊN PHÓ</option>
@@ -170,7 +170,7 @@ export function UnitConfigPanel({
         </div>
 
         <div>
-          <label htmlFor="signer-input" className="block text-xs font-medium text-[#2F3D35] mb-1">
+          <label htmlFor="signer-input" className="block text-xs font-semibold text-[#23372B] mb-1.5">
             Tên người ký (Cấp bậc + Họ tên)
           </label>
           <input
@@ -179,19 +179,19 @@ export function UnitConfigPanel({
             value={profile.signerName}
             onChange={(e) => updateField("signerName", e.target.value)}
             placeholder="Thượng úy Dương Văn Hợi"
-            className="w-full h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] focus:outline-none focus:border-[#153322] focus:ring-1 focus:ring-[#153322]"
+            className="military-input w-full h-10 px-3 text-sm"
           />
         </div>
       </div>
 
-      <div className="pt-3 border-t border-[#E2E7E2] space-y-3">
-        <p className="text-xs font-semibold text-[#2F3D35]">
+      <div className="pt-4 border-t border-[#153322]/10 space-y-3.5">
+        <p className="text-xs font-bold text-[#132E1F]">
           Thông số sinh hoạt mặc định (có thể sửa nhanh theo từng tuần)
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label htmlFor="default-time-input" className="block text-xs font-medium text-[#55635B] mb-1">
+            <label htmlFor="default-time-input" className="block text-xs font-medium text-[#4A5B51] mb-1.5">
               Giờ quán triệt
             </label>
             <div className="flex gap-1.5">
@@ -201,7 +201,7 @@ export function UnitConfigPanel({
                 value={profile.defaultTime}
                 onChange={(e) => updateField("defaultTime", e.target.value)}
                 placeholder="20 giờ 00"
-                className="w-full min-w-0 h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] tabular-nums focus:outline-none focus:border-[#153322]"
+                className="military-input w-full min-w-0 h-10 px-3 text-sm tabular-nums"
               />
               <select
                 aria-label="Chọn nhanh giờ quán triệt"
@@ -209,7 +209,7 @@ export function UnitConfigPanel({
                 onChange={(e) => {
                   if (e.target.value) updateField("defaultTime", e.target.value);
                 }}
-                className="w-24 h-10 px-1.5 text-xs bg-[#F3F5F2] border border-[#CFD8D0] rounded-md text-[#2F3D35]"
+                className="military-select-chip w-24 h-10 px-1.5 text-xs font-medium cursor-pointer"
               >
                 <option value="">Chọn</option>
                 {TIME_PRESETS.map((t) => (
@@ -222,7 +222,7 @@ export function UnitConfigPanel({
           </div>
 
           <div>
-            <label htmlFor="default-participants" className="block text-xs font-medium text-[#55635B] mb-1">
+            <label htmlFor="default-participants" className="block text-xs font-medium text-[#4A5B51] mb-1.5">
               Quân số mặc định (để trống nếu điền tay)
             </label>
             <input
@@ -231,13 +231,13 @@ export function UnitConfigPanel({
               value={profile.defaultParticipants}
               onChange={(e) => updateField("defaultParticipants", e.target.value)}
               placeholder="Để trống ->       đ/c"
-              className="w-full h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] tabular-nums focus:outline-none focus:border-[#153322]"
+              className="military-input w-full h-10 px-3 text-sm tabular-nums"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="default-method-input" className="block text-xs font-medium text-[#55635B] mb-1">
+          <label htmlFor="default-method-input" className="block text-xs font-medium text-[#4A5B51] mb-1.5">
             Hình thức thực hiện
           </label>
           <div className="flex gap-1.5">
@@ -247,7 +247,7 @@ export function UnitConfigPanel({
               value={profile.defaultMethod}
               onChange={(e) => updateField("defaultMethod", e.target.value)}
               placeholder="Quán triệt tập trung."
-              className="w-full min-w-0 h-10 px-3 text-sm bg-white border border-[#CFD8D0] rounded-md text-[#16201A] focus:outline-none focus:border-[#153322]"
+              className="military-input w-full min-w-0 h-10 px-3 text-sm"
             />
             <select
               aria-label="Chọn nhanh hình thức"
@@ -255,7 +255,7 @@ export function UnitConfigPanel({
               onChange={(e) => {
                 if (e.target.value) updateField("defaultMethod", e.target.value);
               }}
-              className="w-28 h-10 px-2 text-xs bg-[#F3F5F2] border border-[#CFD8D0] rounded-md text-[#2F3D35]"
+              className="military-select-chip w-28 h-10 px-2 text-xs font-medium cursor-pointer"
             >
               <option value="">Chọn mẫu</option>
               {METHOD_PRESETS.map((m) => (
@@ -272,9 +272,13 @@ export function UnitConfigPanel({
         <button
           type="button"
           onClick={handleSave}
-          className="inline-flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-semibold text-[#153322] bg-[#E9EFEA] hover:bg-[#DCE6DF] border border-[#C6D4C9] rounded-md transition-colors whitespace-nowrap"
+          className="btn-glass-secondary inline-flex items-center justify-center gap-2 h-10 px-4 text-xs font-semibold rounded-xl whitespace-nowrap cursor-pointer"
         >
-          {savedNotice ? <Check className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
+          {savedNotice ? (
+            <Check className="w-3.5 h-3.5 text-[#15803D]" />
+          ) : (
+            <Save className="w-3.5 h-3.5 text-[#B57F0C]" />
+          )}
           <span>{savedNotice ? "Đã lưu vào trình duyệt" : "Lưu hồ sơ đơn vị"}</span>
         </button>
       </div>

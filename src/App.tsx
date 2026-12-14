@@ -1,8 +1,9 @@
 import { CheckCircle2, FileDown, Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { A4Preview } from "./components/A4Preview";
 import { GuidanceUploader } from "./components/GuidanceUploader";
 import { HistoryView } from "./components/HistoryView";
+import { MilitaryNewsTab } from "./components/MilitaryNewsTab";
 import { QrPdfWorkspaceTab } from "./components/QrPdfWorkspaceTab";
 import { QrReaderView } from "./components/QrReaderView";
 import { UnitConfigPanel } from "./components/UnitConfigPanel";
@@ -17,6 +18,7 @@ import type {
   UnitProfile,
   WeeklyDirective,
 } from "./types/directive";
+import type { MilitaryNewsDigest } from "./types/news";
 import {
   computeExecutionTuesdayISO,
   computeHeaderSundayISO,
@@ -24,17 +26,21 @@ import {
 import { exportMergedFourWeeksDocx, exportSingleWeekDocx } from "./utils/docxExporter";
 import type { PreparedUploadFile } from "./utils/fileReader";
 import {
+  NEWS_AUTO_REFRESH_INTERVAL_MS,
   clearAllLocalStorageData,
   deleteHistoryEntry,
+  isNewsDigestStale,
   loadSavedHistory,
+  loadSavedNewsDigest,
   loadSavedUnitProfile,
   saveHistoryEntry,
+  saveNewsDigest,
   saveUnitProfile,
 } from "./utils/localStorage";
 import { exportSingleWeekPdf } from "./utils/pdfExporter";
 import { type QrContentMode, decodeQrHashPayload } from "./utils/qrHelper";
 
-type ActiveTab = "workspace" | "qr_pdf" | "history";
+type ActiveTab = "workspace" | "qr_pdf" | "news" | "history";
 
 interface AnalyzeApiWeek {
   weekNumber: number;
@@ -77,6 +83,12 @@ export default function App() {
     week: WeeklyDirective;
   } | null>(null);
 
+  const [newsDigest, setNewsDigest] = useState<MilitaryNewsDigest | null>(() =>
+    loadSavedNewsDigest()
+  );
+  const [isLoadingNews, setIsLoadingNews] = useState(false);
+  const [newsError, setNewsError] = useState<string | null>(null);
+
   useEffect(() => {
     const checkHash = async () => {
       if (window.location.hash.startsWith("#qr=")) {
@@ -107,6 +119,59 @@ export default function App() {
   const showToast = (msg: string) => {
     setToastMessage(msg);
   };
+
+  const fetchMilitaryNews = useCallback(async (forceRefresh: boolean) => {
+    setIsLoadingNews(true);
+    setNewsError(null);
+    try {
+      const res = await fetch(
+        forceRefresh ? "/api/military-news?force=true" : "/api/military-news"
+      );
+      const data = (await res.json()) as MilitaryNewsDigest & { error?: string };
+      if (!res.ok) {
+        const rawErr = typeof data?.error === "string" ? data.error.trim() : "";
+        const cleanErr =
+          rawErr && !rawErr.startsWith("{")
+            ? rawErr
+            : "Không thể tải bảng tin quân sự từ nguồn báo chí lúc này. Vui lòng thử lại sau.";
+        throw new Error(cleanErr);
+      }
+      setNewsDigest(data);
+      saveNewsDigest(data);
+      if (forceRefresh) {
+        setToastMessage("Đã cập nhật bảng tin quân sự mới nhất.");
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.trim() : "";
+      setNewsError(
+        msg && !msg.startsWith("{")
+          ? msg
+          : "Không thể kết nối máy chủ để cập nhật tin tức. Vui lòng thử lại sau."
+      );
+    } finally {
+      setIsLoadingNews(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (
+      activeTab === "news" &&
+      isNewsDigestStale(newsDigest) &&
+      !isLoadingNews &&
+      !newsError
+    ) {
+      void fetchMilitaryNews(false);
+    }
+  }, [activeTab, newsDigest, isLoadingNews, newsError, fetchMilitaryNews]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      if (activeTab === "news" && isNewsDigestStale(loadSavedNewsDigest())) {
+        void fetchMilitaryNews(true);
+      }
+    }, Math.min(60_000, NEWS_AUTO_REFRESH_INTERVAL_MS));
+    return () => window.clearInterval(timer);
+  }, [activeTab, fetchMilitaryNews]);
 
   const handleProfileChange = (nextProfile: UnitProfile) => {
     setProfile(nextProfile);
@@ -261,6 +326,7 @@ export default function App() {
   const handleClearAllLocal = () => {
     clearAllLocalStorageData();
     setHistory([]);
+    setNewsDigest(null);
     setProfile(DEFAULT_UNIT_PROFILE);
     showToast("Đã xóa toàn bộ dữ liệu lưu cục bộ trên trình duyệt.");
   };
@@ -296,22 +362,24 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6F2] text-[#16201A]">
-      {/* Military Command Top Header */}
-      <header className="sticky top-0 z-30 bg-[#153322] border-b-2 border-[#C89216] text-white">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+    <div className="min-h-screen flex flex-col military-canvas-bg text-[#15241B]">
+      {/* Modern Military Glassmorphism Command Header */}
+      <header className="sticky top-0 z-30 military-glass-header text-white">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
           {/* Zone 1: Command Brand Lockup */}
           <button
             type="button"
             onClick={() => setActiveTab("workspace")}
-            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B842] rounded"
+            className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5B842] rounded-xl py-1 pr-2 transition-opacity hover:opacity-95"
           >
-            <UnitEmblem className="w-9 h-9 shrink-0" />
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-[#E5B842]/45 shadow-inner shrink-0">
+              <UnitEmblem className="w-8 h-8 shrink-0" />
+            </span>
             <div className="leading-tight">
               <span className="block text-sm sm:text-base font-bold tracking-tight text-white whitespace-nowrap">
                 Mỗi Tuần Một Điều Luật
               </span>
-              <span className="hidden sm:block text-[11px] font-medium text-[#E5C56B] tracking-wide uppercase whitespace-nowrap">
+              <span className="hidden sm:block text-[11px] font-medium text-[#F2CA52] tracking-wide uppercase whitespace-nowrap">
                 Trung đoàn 2 · Sư đoàn 3 Sao Vàng
               </span>
             </div>
@@ -322,10 +390,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab("workspace")}
-              className={`text-sm font-semibold py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              className={`text-sm font-semibold py-2 border-b-2 transition-all duration-200 whitespace-nowrap shrink-0 ${
                 activeTab === "workspace"
-                  ? "text-[#F5CC5C] border-[#F5CC5C]"
-                  : "text-[#D3DFD5] border-transparent hover:text-white"
+                  ? "text-[#F6D776] border-[#F6D776]"
+                  : "text-[#D3DFD5] border-transparent hover:text-white hover:border-white/30"
               }`}
             >
               Soạn biên bản
@@ -333,34 +401,45 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab("qr_pdf")}
-              className={`text-sm font-semibold py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
+              className={`text-sm font-semibold py-2 border-b-2 transition-all duration-200 whitespace-nowrap shrink-0 ${
                 activeTab === "qr_pdf"
-                  ? "text-[#F5CC5C] border-[#F5CC5C]"
-                  : "text-[#D3DFD5] border-transparent hover:text-white"
+                  ? "text-[#F6D776] border-[#F6D776]"
+                  : "text-[#D3DFD5] border-transparent hover:text-white hover:border-white/30"
               }`}
             >
               Chuyển PDF &amp; Tạo QR
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab("news")}
+              className={`text-sm font-semibold py-2 border-b-2 transition-all duration-200 whitespace-nowrap shrink-0 ${
+                activeTab === "news"
+                  ? "text-[#F6D776] border-[#F6D776]"
+                  : "text-[#D3DFD5] border-transparent hover:text-white hover:border-white/30"
+              }`}
+            >
+              Bảng tin quân sự
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab("history")}
-              className={`text-sm font-semibold py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+              className={`text-sm font-semibold py-2 border-b-2 transition-all duration-200 whitespace-nowrap shrink-0 tabular-nums ${
                 activeTab === "history"
-                  ? "text-[#F5CC5C] border-[#F5CC5C]"
-                  : "text-[#D3DFD5] border-transparent hover:text-white"
+                  ? "text-[#F6D776] border-[#F6D776]"
+                  : "text-[#D3DFD5] border-transparent hover:text-white hover:border-white/30"
               }`}
             >
               Lịch sử cục bộ ({history.length})
             </button>
           </nav>
 
-          {/* Zone 3: Primary Gold Command CTA */}
+          {/* Zone 3: Shimmering Gold Command CTA */}
           <div className="shrink-0">
             <button
               type="button"
               disabled={isExporting}
               onClick={() => void handleExportMerged()}
-              className="inline-flex items-center justify-center gap-2 h-10 px-4 text-xs sm:text-sm font-bold text-[#153322] bg-[#E5B842] hover:bg-[#F0C654] disabled:opacity-60 rounded transition-colors whitespace-nowrap shrink-0"
+              className="btn-gold-shimmer inline-flex items-center justify-center gap-2 h-10 px-4 sm:px-5 text-xs sm:text-sm font-bold disabled:opacity-60 rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isExporting ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -373,12 +452,12 @@ export default function App() {
         </div>
 
         {/* Mobile sub-nav strip */}
-        <div className="flex md:hidden border-t border-[#264D36] px-4 py-2 gap-5 overflow-x-auto bg-[#10271A]">
+        <div className="flex md:hidden border-t border-[#E5B842]/20 px-4 py-2.5 gap-5 overflow-x-auto bg-[#0D2317]/75 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setActiveTab("workspace")}
-            className={`text-xs font-semibold whitespace-nowrap shrink-0 ${
-              activeTab === "workspace" ? "text-[#F5CC5C]" : "text-[#C5D4C8]"
+            className={`text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === "workspace" ? "text-[#F6D776]" : "text-[#C5D4C8]"
             }`}
           >
             Soạn biên bản
@@ -386,17 +465,26 @@ export default function App() {
           <button
             type="button"
             onClick={() => setActiveTab("qr_pdf")}
-            className={`text-xs font-semibold whitespace-nowrap shrink-0 ${
-              activeTab === "qr_pdf" ? "text-[#F5CC5C]" : "text-[#C5D4C8]"
+            className={`text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === "qr_pdf" ? "text-[#F6D776]" : "text-[#C5D4C8]"
             }`}
           >
             Chuyển PDF &amp; Tạo QR
           </button>
           <button
             type="button"
+            onClick={() => setActiveTab("news")}
+            className={`text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === "news" ? "text-[#F6D776]" : "text-[#C5D4C8]"
+            }`}
+          >
+            Bảng tin quân sự
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab("history")}
-            className={`text-xs font-semibold whitespace-nowrap shrink-0 tabular-nums ${
-              activeTab === "history" ? "text-[#F5CC5C]" : "text-[#C5D4C8]"
+            className={`text-xs font-semibold whitespace-nowrap shrink-0 tabular-nums transition-colors ${
+              activeTab === "history" ? "text-[#F6D776]" : "text-[#C5D4C8]"
             }`}
           >
             Lịch sử cục bộ ({history.length})
@@ -407,20 +495,20 @@ export default function App() {
       {/* Main Content */}
       <main className="flex-1">
         {activeTab === "workspace" && (
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+          <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-7">
             {/* Streamlined Context Header */}
-            <div className="flex flex-wrap items-end justify-between gap-3 pb-5 mb-6 border-b border-[#CDD7CE]">
-              <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-[#153322] tracking-tight">
+            <div className="flex flex-wrap items-end justify-between gap-4 pb-5 mb-7 border-b border-[#153322]/12">
+              <div className="space-y-1">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#132E1F] tracking-tight text-balance">
                   Tự động hóa biên bản Mỗi tuần một điều luật
                 </h1>
-                <p className="text-xs sm:text-sm text-[#4D5B53] mt-1">
+                <p className="text-xs sm:text-sm text-[#4A5B51]">
                   Điền thông tin đơn vị, tải ảnh hướng dẫn để tạo nhanh file Word chuẩn thể thức và chuyển PDF tạo mã QR trên ME-QR.com
                 </p>
               </div>
-              <div className="text-xs text-[#4D5B53] tabular-nums">
+              <div className="text-xs text-[#4A5B51] tabular-nums whitespace-nowrap">
                 <span>Đơn vị: </span>
-                <strong className="text-[#153322]">
+                <strong className="text-[#132E1F]">
                   Tiểu đoàn {profile.battalion || "..."} · Đại đội {profile.company || "..."}
                 </strong>
                 <span aria-hidden="true"> · </span>
@@ -430,11 +518,11 @@ export default function App() {
               </div>
             </div>
 
-            {/* Clean 2-Column Workspace */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Left Rail: Only Step 01 & Step 02 */}
-              <div className="lg:col-span-5 space-y-5">
-                <div className="p-5 bg-white border border-[#CDD7CE] rounded-md">
+            {/* Spacious 2-Column 45% / 55% Workspace */}
+            <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-6 xl:gap-8 items-start">
+              {/* Left Rail (45%): Frosted Glass Input Cards */}
+              <div className="space-y-6">
+                <div className="military-glass-card rounded-2xl p-6 shadow-xl">
                   <UnitConfigPanel
                     profile={profile}
                     onChange={handleProfileChange}
@@ -442,7 +530,7 @@ export default function App() {
                   />
                 </div>
 
-                <div className="p-5 bg-white border border-[#CDD7CE] rounded-md">
+                <div className="military-glass-card rounded-2xl p-6 shadow-xl">
                   <GuidanceUploader
                     files={uploadedFiles}
                     onFilesChange={setUploadedFiles}
@@ -454,8 +542,8 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Canvas: Sticky Live A4 Word Preview */}
-              <div className="lg:col-span-7 bg-[#E7ECE5] border border-[#C6D1C7] rounded-md p-4 sm:p-5 lg:sticky lg:top-20 lg:h-[calc(100vh-110px)] flex flex-col">
+              {/* Right Canvas (55%): Sticky Glass Desk & Crisp A4 Preview */}
+              <div className="military-a4-desk rounded-2xl p-5 sm:p-6 shadow-xl lg:sticky lg:top-20 lg:h-[calc(100vh-104px)] flex flex-col">
                 <A4Preview
                   profile={profile}
                   guidance={guidance}
@@ -483,6 +571,15 @@ export default function App() {
           />
         )}
 
+        {activeTab === "news" && (
+          <MilitaryNewsTab
+            digest={newsDigest}
+            isLoading={isLoadingNews}
+            errorMessage={newsError}
+            onManualRefresh={() => fetchMilitaryNews(true)}
+          />
+        )}
+
         {activeTab === "history" && (
           <HistoryView
             entries={history}
@@ -495,19 +592,19 @@ export default function App() {
       </main>
 
       {/* Author Footer */}
-      <footer className="border-t border-[#CDD7CE] bg-white py-4 px-4 sm:px-6 text-center text-xs text-[#4D5B53]">
-        <p className="font-semibold text-[#153322]">Design By N.V.DO</p>
+      <footer className="border-t border-[#153322]/10 bg-white/65 backdrop-blur-md py-4 px-4 sm:px-6 text-center text-xs text-[#4A5B51]">
+        <p className="font-semibold text-[#132E1F]">Design By N.V.DO</p>
         <p className="mt-0.5 tabular-nums">No Copyright 2026</p>
       </footer>
 
-      {/* Quiet Toast Feedback */}
+      {/* Glass Toast Feedback */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-3 bg-[#153322] text-white text-xs font-medium rounded border border-[#C89216] shadow-lg max-w-md"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#102B1B]/92 backdrop-blur-md text-white text-xs font-medium rounded-xl border border-[#E5B842]/55 shadow-2xl max-w-md"
         >
-          <CheckCircle2 className="w-4 h-4 text-[#F5CC5C] shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-[#F6D776] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}

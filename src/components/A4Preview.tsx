@@ -41,13 +41,13 @@ export function A4Preview({
 
   return (
     <section aria-labelledby="preview-heading" className="flex flex-col h-full">
-      <div className="flex flex-col gap-3 pb-3 border-b border-[#CDD7CE]">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col gap-3.5 pb-4 border-b border-[#153322]/12">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 id="preview-heading" className="text-sm font-bold text-[#153322]">
+            <h2 id="preview-heading" className="text-sm sm:text-base font-bold text-[#132E1F]">
               Bản xem trước A4 (Chuẩn thể thức Word)
             </h2>
-            <p className="text-xs text-[#4D5B53] tabular-nums">
+            <p className="text-xs text-[#4A5B51] tabular-nums mt-0.5">
               {viewMode === "all"
                 ? `Toàn bộ 4 tuần · Tháng ${guidance.month}/${guidance.year} · Times New Roman`
                 : `Tuần ${activeWeek?.weekNumber ?? 1} (${formatSlashDate(
@@ -62,19 +62,19 @@ export function A4Preview({
             <button
               type="button"
               onClick={onOpenQrPdfTab}
-              className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-semibold text-[#153322] bg-[#FAF1D6] hover:bg-[#F4E6B8] border border-[#D4A72C] rounded transition-colors whitespace-nowrap shrink-0"
+              className="btn-gold-shimmer inline-flex items-center gap-1.5 h-9 px-3 text-xs font-bold rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <QrCode className="w-3.5 h-3.5 text-[#9A6A04]" />
+              <QrCode className="w-3.5 h-3.5" />
               <span>Chuyển PDF &amp; Tạo QR</span>
             </button>
 
             <button
               type="button"
               onClick={() => setHighlightDynamic((v) => !v)}
-              className={`inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium rounded border transition-colors whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center gap-1.5 h-9 px-3 text-xs font-medium rounded-xl border transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 highlightDynamic
-                  ? "bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]"
-                  : "bg-white text-[#2F3D35] border-[#CDD7CE] hover:bg-[#F3F5F2]"
+                  ? "bg-[#FEF2F2]/90 text-[#991B1B] border-[#FECACA] shadow-xs"
+                  : "bg-white/85 text-[#23372B] border-[#153322]/15 hover:bg-white"
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -86,18 +86,18 @@ export function A4Preview({
                 <button
                   type="button"
                   onClick={() => void onDownloadSingleWeekPdf(activeWeek)}
-                  className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-medium text-[#153322] bg-white hover:bg-[#EEF2EC] border border-[#CDD7CE] rounded transition-colors whitespace-nowrap shrink-0"
+                  className="btn-glass-secondary inline-flex items-center gap-1.5 h-9 px-3 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <FileText className="w-3.5 h-3.5" />
+                  <FileText className="w-3.5 h-3.5 text-[#9A6A04]" />
                   <span>PDF tuần {activeWeek.weekNumber}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => void onDownloadSingleWeek(activeWeek)}
-                  className="inline-flex items-center gap-1.5 h-8 px-2.5 text-xs font-semibold text-white bg-[#153322] hover:bg-[#10271A] rounded transition-colors whitespace-nowrap shrink-0"
+                  className="btn-military-gradient inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold rounded-xl whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5" />
+                  <Download className="w-3.5 h-3.5 text-[#F6D776]" />
                   <span>Word tuần {activeWeek.weekNumber}</span>
                 </button>
               </>
@@ -105,8 +105,8 @@ export function A4Preview({
           </div>
         </div>
 
-        {/* Clean 4-week + All-weeks switcher */}
-        <div className="flex items-center gap-1 p-1 bg-[#DCE3DC] rounded overflow-x-auto">
+        {/* Clean 4-week + All-weeks Glass Switcher */}
+        <div className="flex items-center gap-1.5 p-1 bg-[#153322]/8 border border-[#153322]/10 rounded-xl overflow-x-auto">
           {guidance.weeks.map((w, idx) => {
             const selected = viewMode === "active" && idx === activeWeekIndex;
             return (
@@ -117,10 +117,10 @@ export function A4Preview({
                   setViewMode("active");
                   onSelectWeek(idx);
                 }}
-                className={`flex-1 min-w-[78px] px-2.5 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap tabular-nums ${
+                className={`flex-1 min-w-[82px] px-3 py-1.5 text-xs rounded-lg transition-all duration-150 whitespace-nowrap tabular-nums cursor-pointer ${
                   selected
-                    ? "bg-white text-[#153322] font-bold shadow-xs"
-                    : "text-[#3E4C44] hover:text-[#16201A] hover:bg-white/60"
+                    ? "bg-white text-[#132E1F] font-bold shadow-sm ring-1 ring-[#153322]/10"
+                    : "font-medium text-[#3B4C42] hover:text-[#132E1F] hover:bg-white/60"
                 }`}
               >
                 Tuần {w.weekNumber}
@@ -130,10 +130,10 @@ export function A4Preview({
           <button
             type="button"
             onClick={() => setViewMode("all")}
-            className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === "all"
-                ? "bg-[#153322] text-white font-semibold"
-                : "text-[#3E4C44] hover:text-[#16201A] hover:bg-white/60"
+                ? "bg-[#132E1F] text-[#F6D776] shadow-sm"
+                : "text-[#3B4C42] hover:text-[#132E1F] hover:bg-white/60"
             }`}
           >
             Xem cả 4 tuần
@@ -141,7 +141,7 @@ export function A4Preview({
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto py-5 space-y-6">
+      <div className="flex-1 overflow-y-auto py-5 px-1 sm:px-2 space-y-7">
         {weeksToRender.map((week) => {
           const bodyLines = week.articleBody
             .split(/\r?\n/)
@@ -151,7 +151,7 @@ export function A4Preview({
           return (
             <article
               key={week.weekNumber}
-              className="doc-paper mx-auto w-full max-w-[780px] bg-white border border-[#CBD3CD] px-8 sm:px-14 py-10 sm:py-12 text-[15px] leading-[1.55]"
+              className="doc-paper military-a4-paper mx-auto w-full max-w-[820px] bg-white rounded-sm px-8 sm:px-14 py-10 sm:py-12 text-[15px] leading-[1.55]"
             >
               {/* Top 2-column header */}
               <div className="grid grid-cols-12 gap-2 items-start text-center">
